@@ -29,7 +29,6 @@ jobs:
   gate:
     name: ci gate
     needs: [changes, tests]
-    if: always()
     runs-on: ubuntu-latest
     steps:
       - name: fail if any needed job failed or was cancelled (skipped is fine)
