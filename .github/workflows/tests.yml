@@ -1,0 +1,13 @@
+# Starting point: the common mistake. The tests only run when src/ or tests/ change.
+name: tests
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "tests/**"
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test
